@@ -1651,7 +1651,8 @@ section[id] {
     padding-top: 20px;
   }
   .hero-title {
-    font-size: 30px;
+    font-size: clamp(23px, 6.5vw, 29px);
+    overflow-wrap: break-word;
   }
   .compare-section,
   .layers-section,
