@@ -1714,6 +1714,12 @@ section[id] {
   }
 }
 
+@media (max-width: 440px) {
+  .header-actions .btn-sm {
+    display: none;
+  }
+}
+
 [hidden] {
   display: none !important;
 }

@@ -90,7 +90,7 @@
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.view === view);
     });
-    ['bookings', 'schedule', 'cms', 'telegram'].forEach((v) => {
+    ['bookings', 'schedule', 'cms'].forEach((v) => {
       document.getElementById(`view-${v}`).hidden = v !== view;
     });
     renderAll();
@@ -510,7 +510,6 @@
     renderBookings();
     if (activeView === 'schedule') renderSchedule();
     if (activeView === 'cms') renderCms();
-    if (activeView === 'telegram') renderTelegram();
   }
 
   // Global bindings
