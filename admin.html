@@ -3,267 +3,476 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кабинет владельца — ATELIER PPF</title>
+  <title>Кабинет владельца</title>
   <meta name="robots" content="noindex,nofollow" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Cpath d='M18 46L32 16L46 46' stroke='%23F4F3EE' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cline x1='24' y1='37' x2='40' y2='37' stroke='%23D89B3C' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="author" content="Nezavisim_used (t.me/Nezavisim_used)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F0F10'/%3E%3Crect x='14' y='18' width='36' height='7' rx='3' fill='%23E5A93B'/%3E%3Crect x='14' y='29' width='24' height='7' rx='3' fill='%23EDEDED'/%3E%3Crect x='14' y='40' width='30' height='7' rx='3' fill='%23EDEDED'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=Unbounded:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/admin.css" />
 </head>
 <body>
-  <!-- LOGIN GATE -->
+
+  <!-- ВХОД -->
   <div class="auth-screen" id="authScreen">
     <form class="auth-card" id="loginForm" autocomplete="off">
       <div class="auth-brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19L12 5L19 19" />
-            <line x1="8.2" y1="14" x2="15.8" y2="14" stroke="#D89B3C" />
-          </svg>
-        </span>
-        <div>
+        <span class="brand-mark" id="authMark" aria-hidden="true">G</span>
+        <div class="auth-brand-text">
           <h1 class="auth-title">Кабинет владельца</h1>
-          <p class="auth-sub" id="authStudioName">Управление записями, слотами и прайсом</p>
+          <p class="auth-sub">Расписание, записи, услуги и сайт</p>
         </div>
       </div>
 
-      <div class="field">
-        <label for="loginUser">Логин</label>
-        <input id="loginUser" type="text" placeholder="admin" value="admin" required />
-      </div>
-
-      <div class="field">
-        <label for="loginPass">Пароль</label>
-        <input id="loginPass" type="password" placeholder="Введите пароль" required />
+      <div class="auth-fields">
+        <div class="field">
+          <label for="loginUser">Логин</label>
+          <input id="loginUser" type="text" value="admin" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Пароль</label>
+          <input id="loginPass" type="password" placeholder="Введите пароль" autocomplete="current-password" required />
+        </div>
       </div>
 
       <div class="auth-error" id="authError" hidden></div>
 
-      <button type="submit" class="btn btn-primary" style="width: 100%; height: 44px;">Войти в кабинет</button>
-
-      <div class="auth-demo-box">
-        <div>
-          <div style="color: var(--ink); font-weight: 500;">Демо-доступ открыт</div>
-          <div class="mono">admin / 2026</div>
+      <div class="auth-actions">
+        <button type="submit" class="btn btn-primary btn-full">Войти</button>
+        <div class="auth-demo-box">
+          <div class="auth-demo-meta">
+            <span class="auth-demo-label">Демо-доступ</span>
+            <span class="mono auth-demo-cred">admin / 2026</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="quickDemoLoginBtn">Войти в 1 клик</button>
         </div>
-        <button type="button" class="btn btn-accent btn-sm" id="quickDemoLoginBtn">Войти в 1 клик</button>
       </div>
 
-      <a href="./index.html" style="font-size: 13px; color: var(--ink-2); text-align: center;">← Вернуться на клиентский сайт</a>
-      <div style="font-size: 12px; color: var(--ink-3); text-align: center;">Разработка — <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener" style="color: var(--ink-2);">@Nezavisim_used</a></div>
+      <div class="auth-footer">
+        <a href="./index.html" class="auth-back" id="authBackLink">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Вернуться на сайт</span>
+        </a>
+        <div class="credit-line">Разработка — <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener">@Nezavisim_used</a></div>
+      </div>
     </form>
   </div>
 
-  <!-- DASHBOARD SHELL -->
+  <!-- РАБОЧЕЕ ПРОСТРАНСТВО -->
   <div class="app-shell" id="dashboardShell" hidden>
-    <aside class="sidebar">
-      <div>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <!-- МОБИЛЬНАЯ ШАПКА (<= 1024px) -->
+    <header class="mobile-header">
+      <div class="mobile-top">
+        <button type="button" class="icon-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <div class="mobile-brand">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span class="mobile-brand-name" id="mobileBrand">Кабинет</span>
+        </div>
+        <select class="mobile-niche-select" id="mobileNicheSwitch" aria-label="Выбор демо-ниши"></select>
+        <a href="./index.html" target="_blank" rel="noopener" class="btn btn-secondary btn-sm mobile-site-btn" id="mobileClientBtn">
+          <span>Сайт</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <nav class="mobile-tabs" aria-label="Разделы кабинета">
+        <button type="button" class="mobile-tab is-active" data-view="bookings">
+          <span>Записи</span>
+          <span class="tab-count mono" id="mobileNewBadge" hidden>0</span>
+        </button>
+        <button type="button" class="mobile-tab" data-view="schedule"><span>График</span></button>
+        <button type="button" class="mobile-tab" data-view="services"><span>Услуги</span></button>
+        <button type="button" class="mobile-tab" data-view="site"><span>Сайт</span></button>
+      </nav>
+    </header>
+
+    <!-- БОКОВАЯ ПАНЕЛЬ (252px) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
         <div class="sidebar-brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 19L12 5L19 19" />
-              <line x1="8.2" y1="14" x2="15.8" y2="14" stroke="#D89B3C" />
-            </svg>
-          </span>
-          <div style="min-width: 0;">
-            <div class="sidebar-brand-name" id="sidebarBrand">ATELIER PPF</div>
-            <div class="sidebar-sync"><span class="sync-dot"></span>Связано с сайтом</div>
+          <span class="brand-mark" id="sideMark" aria-hidden="true">G</span>
+          <div class="sidebar-brand-info">
+            <div class="sidebar-brand-name" id="sidebarBrand">GARAGE 47</div>
+            <div class="sidebar-sync"><span class="sync-dot" aria-hidden="true"></span><span>Синхронизация с сайтом</span></div>
           </div>
+          <button type="button" class="icon-btn drawer-close" id="drawerCloseBtn" aria-label="Закрыть меню">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
         </div>
 
-        <div class="nav-section-label">Управление студией</div>
-        <nav class="nav-list">
-          <button type="button" class="nav-btn is-active" data-view="bookings">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>Записи клиентов</span>
-            <span class="nav-count" id="navNewBadge">0</span>
-          </button>
+        <div class="sidebar-niche">
+          <label class="side-label" for="nicheSwitch">Демо-ниша</label>
+          <select id="nicheSwitch" class="side-select"></select>
+        </div>
 
-          <button type="button" class="nav-btn" data-view="schedule">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-            <span>Слоты и боксы</span>
-          </button>
-
-          <button type="button" class="nav-btn" data-view="cms">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            <span>Услуги, цены и сайт</span>
-          </button>
-
-        </nav>
+        <div class="nav-group">
+          <div class="nav-section-label">Управление</div>
+          <nav class="nav-list" aria-label="Основная навигация">
+            <button type="button" class="nav-btn is-active" data-view="bookings">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Записи и расписание</span>
+              <span class="nav-count mono" id="navNewBadge">0</span>
+            </button>
+            <button type="button" class="nav-btn" data-view="schedule">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              <span>График и даты</span>
+            </button>
+            <button type="button" class="nav-btn" data-view="services">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+              <span>Услуги и цены</span>
+            </button>
+            <button type="button" class="nav-btn" data-view="site">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+              <span>Сайт и отзывы</span>
+            </button>
+          </nav>
+        </div>
       </div>
 
       <div class="sidebar-bottom">
-        <a href="./index.html" target="_blank" rel="noopener" class="btn btn-accent" style="width: 100%;">Открыть сайт клиента ↗</a>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-          <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn">Сброс демо</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Выйти</button>
+        <a href="./index.html" target="_blank" rel="noopener" class="btn btn-primary btn-full" id="openClientBtn">
+          <span>Открыть сайт клиента</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <div class="sidebar-util-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Сброс демо</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Выйти</span>
+          </button>
         </div>
-        <div style="font-size: 11.5px; color: var(--ink-3); text-align: center;">Разработка — <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener" style="color: var(--ink-2);">@Nezavisim_used</a></div>
+        <div class="credit-line">Разработка — <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener">@Nezavisim_used</a></div>
       </div>
     </aside>
 
+    <!-- ОСНОВНАЯ ОБЛАСТЬ -->
     <main class="main-wrap">
-      <!-- VIEW 1: BOOKINGS -->
-      <section id="view-bookings">
+
+      <!-- 1. ЗАПИСИ И РАСПИСАНИЕ -->
+      <section class="view-section" id="view-bookings">
         <div class="topbar">
-          <div>
-            <h2 class="page-title">Записи клиентов</h2>
-            <p class="page-sub">Любая новая заявка с сайта появляется здесь сразу. Отмена мгновенно освобождает окно.</p>
+          <div class="topbar-copy">
+            <h1 class="page-title">Записи и расписание</h1>
+            <p class="page-sub" id="bookingsSub">Живой таймлайн дня и очередь записей</p>
           </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-primary" id="openManualModalBtn">+ Добавить запись</button>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-primary" id="openManualBtn">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Добавить запись вручную</span>
+            </button>
           </div>
         </div>
 
         <div class="kpi-grid" id="kpiGrid"></div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <h3 class="panel-title">Журнал боксов</h3>
-            <div class="filter-pills" id="bookingFilters">
-              <button type="button" class="filter-pill is-active" data-bfilter="all">Все</button>
-              <button type="button" class="filter-pill" data-bfilter="new">Новые</button>
-              <button type="button" class="filter-pill" data-bfilter="confirmed">Подтверждены</button>
-              <button type="button" class="filter-pill" data-bfilter="in_box">В боксе</button>
-              <button type="button" class="filter-pill" data-bfilter="closed">Завершены / Отмена</button>
+        <!-- ВИЗУАЛЬНЫЙ ЖИВОЙ ТАЙМЛАЙН ДНЯ -->
+        <div class="panel timeline-panel">
+          <div class="panel-head timeline-head">
+            <div class="timeline-head-main">
+              <h2 class="panel-title">Таймлайн дня</h2>
+              <span class="timeline-date-meta mono" id="timelineDateMeta"></span>
+            </div>
+            <div class="timeline-head-right">
+              <div class="timeline-legend" id="timelineLegend">
+                <span class="legend-item"><i class="dot dot-pos"></i>Свободно</span>
+                <span class="legend-item"><i class="dot dot-info"></i>Запись</span>
+                <span class="legend-item"><i class="dot dot-neg"></i>Закрыто</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="timelineTodayBtn" hidden>Сегодня</button>
+            </div>
+          </div>
+
+          <div class="day-strip-wrap">
+            <div class="day-strip" id="timelineDays" role="tablist" aria-label="Выбор дня на 14 дней вперёд"></div>
+          </div>
+
+          <div class="timeline-bar" id="timelineBar">
+            <div class="timeline-summary" id="timelineSummary"></div>
+            <div class="timeline-hint">Нажмите на свободное окно, чтобы закрыть или открыть его на сайте</div>
+          </div>
+
+          <div class="timeline-body" id="timelineGrid"></div>
+        </div>
+
+        <!-- ОЧЕРЕДЬ ЗАПИСЕЙ -->
+        <div class="panel queue-panel">
+          <div class="panel-head queue-head">
+            <div class="queue-title-group">
+              <h2 class="panel-title">Очередь записей</h2>
+              <span class="queue-total mono" id="queueTotal">0</span>
+            </div>
+            <div class="queue-controls">
+              <button type="button" class="filter-chip" id="dayScopeToggle" aria-pressed="false">Только выбранный день</button>
+              <div class="filter-pills" id="bookingFilters" role="tablist" aria-label="Фильтр записей">
+                <button type="button" class="filter-pill is-active" data-bfilter="active">Предстоящие</button>
+                <button type="button" class="filter-pill" data-bfilter="new">Новые</button>
+                <button type="button" class="filter-pill" data-bfilter="past">Прошедшие</button>
+                <button type="button" class="filter-pill" data-bfilter="cancelled">Отменённые</button>
+              </div>
             </div>
           </div>
           <div class="booking-rows" id="bookingsList"></div>
         </div>
       </section>
 
-      <!-- VIEW 2: SCHEDULE & SLOTS -->
-      <section id="view-schedule" hidden>
+      <!-- 2. ГРАФИК И ДАТЫ -->
+      <section class="view-section" id="view-schedule" hidden>
         <div class="topbar">
-          <div>
-            <h2 class="page-title">Слоты и расписание боксов</h2>
-            <p class="page-sub">Нажмите на любое свободное окно, чтобы закрыть его — клиент на сайте сразу увидит, что время недоступно.</p>
+          <div class="topbar-copy">
+            <h1 class="page-title">График и даты</h1>
+            <p class="page-sub">Часы работы по дням недели, правила слотов и особые даты</p>
           </div>
-          <a href="./index.html#booking" target="_blank" rel="noopener" class="btn btn-ghost">Проверить слоты на сайте ↗</a>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-primary" id="saveScheduleBtn">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Сохранить график</span>
+            </button>
+          </div>
         </div>
 
-        <div class="panel" style="margin-bottom: 18px;">
-          <div class="panel-head">
-            <h3 class="panel-title">Часы приёмки автомобилей</h3>
-            <div style="display: flex; gap: 8px; align-items: center;">
-              <input id="newSlotTimeInput" type="time" value="19:30" style="height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);" />
-              <button type="button" class="btn btn-primary btn-sm" id="addSlotTimeBtn">+ Добавить час</button>
+        <div class="schedule-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Рабочие часы (Пн–Вс)</h2>
+              <div class="preset-group" id="schedulePresets">
+                <button type="button" class="btn btn-ghost btn-sm" data-preset="daily">Ежедневно 09–21</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-preset="standard">Пн–Пт 09–20, Сб 10–18</button>
+              </div>
+            </div>
+            <div class="panel-body week-body" id="weekEditor"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Правила записи</h2>
+            </div>
+            <div class="panel-body rules-body">
+              <div class="rule-block">
+                <span class="rule-label">Шаг сетки</span>
+                <div class="seg-control" id="stepSeg" role="group" aria-label="Шаг сетки">
+                  <button type="button" class="seg-btn" data-step="15">15 мин</button>
+                  <button type="button" class="seg-btn" data-step="30">30 мин</button>
+                  <button type="button" class="seg-btn" data-step="60">60 мин</button>
+                </div>
+              </div>
+
+              <div class="rule-block">
+                <label class="rule-label" for="setCapacity" id="capLabel">Параллельная загрузка</label>
+                <div class="stepper-row">
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" id="capDecBtn" aria-label="Уменьшить">−</button>
+                    <input id="setCapacity" type="number" min="1" max="20" class="mono stepper-input" />
+                    <button type="button" class="stepper-btn" id="capIncBtn" aria-label="Увеличить">+</button>
+                  </div>
+                  <span class="rule-meta" id="capUnitText">боксов одновременно</span>
+                </div>
+              </div>
+
+              <div class="rule-block">
+                <span class="rule-label">Горизонт записи</span>
+                <div class="seg-control" id="windowSeg" role="group" aria-label="Горизонт записи">
+                  <button type="button" class="seg-btn" data-window="7">7 дн</button>
+                  <button type="button" class="seg-btn" data-window="14">14 дн</button>
+                  <button type="button" class="seg-btn" data-window="30">30 дн</button>
+                  <button type="button" class="seg-btn" data-window="60">60 дн</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="setLead">Минимальный запас до визита</label>
+                <select id="setLead">
+                  <option value="0">Без ограничения (0 мин)</option>
+                  <option value="30">За 30 минут</option>
+                  <option value="60">За 1 час</option>
+                  <option value="120">За 2 часа</option>
+                  <option value="240">За 4 часа</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div class="panel-body" id="slotTimesBar" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
         </div>
 
-        <div class="schedule-grid" id="scheduleGrid"></div>
+        <div class="panel section-gap">
+          <div class="panel-head">
+            <h2 class="panel-title">Особые даты и праздники</h2>
+            <span class="panel-note">Перекрывают стандартное расписание на выбранную дату</span>
+          </div>
+          <div class="panel-body">
+            <div class="exc-form">
+              <div class="field">
+                <label for="excDate">Дата</label>
+                <input id="excDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="excType">Режим дня</label>
+                <select id="excType">
+                  <option value="closed">Закрыто весь день</option>
+                  <option value="hours">Особые часы работы</option>
+                </select>
+              </div>
+              <div class="field exc-hours" hidden>
+                <label for="excFrom">С</label>
+                <input id="excFrom" type="time" step="1800" value="11:00" />
+              </div>
+              <div class="field exc-hours" hidden>
+                <label for="excTo">До</label>
+                <input id="excTo" type="time" step="1800" value="17:00" />
+              </div>
+              <div class="field exc-note-field">
+                <label for="excNote">Комментарий для клиентов</label>
+                <input id="excNote" type="text" placeholder="Санитарный день" />
+              </div>
+              <button type="button" class="btn btn-secondary" id="excAddBtn">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Добавить</span>
+              </button>
+            </div>
+            <div class="exc-list" id="excList"></div>
+          </div>
+        </div>
       </section>
 
-      <!-- VIEW 3: CMS (STUDIO & SERVICES) -->
-      <section id="view-cms" hidden>
+      <!-- 3. УСЛУГИ И ЦЕНЫ -->
+      <section class="view-section" id="view-services" hidden>
         <div class="topbar">
-          <div>
-            <h2 class="page-title">Услуги, цены и бренд студии</h2>
-            <p class="page-sub">Попробуйте вписать название своей студии и поменять любую цену — изменения применятся на клиентском сайте мгновенно.</p>
+          <div class="topbar-copy">
+            <h1 class="page-title">Услуги и цены</h1>
+            <p class="page-sub" id="servicesSub">Длительность в минутах определяет число занимаемых окон на таймлайне</p>
           </div>
-          <button type="button" class="btn btn-accent" id="saveCmsBtn">Сохранить на сайт</button>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-secondary" id="addServiceBtn">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Добавить услугу</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="saveServicesBtn">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Сохранить</span>
+            </button>
+          </div>
         </div>
 
-        <div class="panel" style="margin-bottom: 20px;">
-          <div class="panel-head">
-            <h3 class="panel-title">Данные студии (отображаются в шапке и подвале сайта)</h3>
+        <div class="panel">
+          <div id="servicesEditor"></div>
+        </div>
+      </section>
+
+      <!-- 4. САЙТ И ОТЗЫВЫ -->
+      <section class="view-section" id="view-site" hidden>
+        <div class="topbar">
+          <div class="topbar-copy">
+            <h1 class="page-title">Сайт и отзывы</h1>
+            <p class="page-sub">Карточка бизнеса, контакты и витрина отзывов с Яндекс Карт</p>
           </div>
-          <div class="panel-body cms-grid">
-            <div class="field">
-              <label for="cmsBrand">Название студии</label>
-              <input id="cmsBrand" type="text" />
-            </div>
-            <div class="field">
-              <label for="cmsSubtitle">Подзаголовок</label>
-              <input id="cmsSubtitle" type="text" />
-            </div>
-            <div class="field">
-              <label for="cmsCity">Город</label>
-              <input id="cmsCity" type="text" />
-            </div>
-            <div class="field">
-              <label for="cmsAddress">Адрес бокса</label>
-              <input id="cmsAddress" type="text" />
-            </div>
-            <div class="field">
-              <label for="cmsPhone">Телефон</label>
-              <input id="cmsPhone" type="text" />
-            </div>
-            <div class="field">
-              <label for="cmsTelegram">Telegram студии</label>
-              <input id="cmsTelegram" type="text" />
-            </div>
-            <div class="field">
-              <label for="cmsSchedule">График работы</label>
-              <input id="cmsSchedule" type="text" />
-            </div>
-            <div class="field">
-              <label for="cmsWarranty">Гарантия (лет)</label>
-              <input id="cmsWarranty" type="number" min="1" max="15" />
-            </div>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-primary" id="saveSiteBtn">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Сохранить</span>
+            </button>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <h3 class="panel-title">Прайс-лист и сроки (базовая цена для седана; кроссовер/внедорожник считаются автоматически)</h3>
+            <h2 class="panel-title">Данные бизнеса</h2>
           </div>
-          <div id="cmsServicesList"></div>
+          <div class="panel-body form-2" id="siteForm"></div>
+        </div>
+
+        <div class="panel section-gap">
+          <div class="panel-head">
+            <h2 class="panel-title">Отзывы и Яндекс Карты</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="addReviewBtn">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Добавить отзыв</span>
+            </button>
+          </div>
+          <div class="panel-body">
+            <div class="info-callout">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <p>Вставьте ссылку на карточку вашей организации в Яндекс Картах, укажите актуальный рейтинг и перенесите лучшие отзывы. Кнопка «Все отзывы на Яндекс Картах» появится на клиентском сайте сразу после сохранения.</p>
+            </div>
+            <div class="reviews-meta-grid">
+              <div class="field reviews-url-field">
+                <label for="rvUrl">Ссылка на организацию в Яндекс Картах</label>
+                <input id="rvUrl" type="url" placeholder="https://yandex.ru/maps/org/..." />
+              </div>
+              <div class="field">
+                <label for="rvRating">Рейтинг</label>
+                <input id="rvRating" type="number" min="1" max="5" step="0.1" class="mono" />
+              </div>
+              <div class="field">
+                <label for="rvCount">Количество оценок</label>
+                <input id="rvCount" type="number" min="0" class="mono" />
+              </div>
+            </div>
+            <div class="reviews-list" id="reviewsEditor"></div>
+          </div>
         </div>
       </section>
 
+      <footer class="mobile-footer">
+        <span>Разработка — <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener">@Nezavisim_used</a></span>
+      </footer>
     </main>
   </div>
 
-  <!-- MANUAL BOOKING MODAL -->
+  <!-- МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ ЗАПИСЬ ВРУЧНУЮ -->
   <div class="modal-backdrop" id="manualModal" hidden>
-    <form class="modal-card" id="manualBookingForm">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h3 style="margin: 0; font-family: var(--font-display); font-size: 16px; font-weight: 500;">Новая запись (звонок / визит)</h3>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeManualModalBtn">Закрыть</button>
+    <form class="modal-card" id="manualForm" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="manualTitle">Новая запись вручную</h2>
+          <p class="modal-sub">Слот сразу закроется на таймлайне и клиентском сайте</p>
+        </div>
+        <button type="button" class="icon-btn" id="manualClose" aria-label="Закрыть окно">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
-      <div class="cms-grid">
+
+      <div class="form-2">
+        <div class="field field-full">
+          <label for="manService">Услуга</label>
+          <select id="manService"></select>
+        </div>
         <div class="field">
           <label for="manDate">Дата</label>
           <select id="manDate"></select>
         </div>
         <div class="field">
-          <label for="manTime">Свободное окно</label>
+          <label for="manTime">Свободное время</label>
           <select id="manTime"></select>
         </div>
         <div class="field">
-          <label for="manService">Услуга</label>
-          <select id="manService"></select>
+          <label for="manName">Имя клиента</label>
+          <input id="manName" type="text" placeholder="Алексей" required />
         </div>
         <div class="field">
-          <label for="manClass">Класс авто</label>
-          <select id="manClass"></select>
+          <label for="manContact">Телефон или Telegram</label>
+          <input id="manContact" type="text" placeholder="+7 (999) 000-00-00" required />
         </div>
-        <div class="field">
-          <label for="manCar">Марка и модель</label>
-          <input id="manCar" type="text" placeholder="Porsche Macan S" required />
-        </div>
-        <div class="field">
-          <label for="manClient">Имя клиента</label>
-          <input id="manClient" type="text" placeholder="Михаил" required />
+        <div class="field field-full">
+          <label for="manExtra" id="manExtraLabel">Дополнительно</label>
+          <input id="manExtra" type="text" />
         </div>
       </div>
-      <div class="field">
-        <label for="manContact">Телефон или Telegram</label>
-        <input id="manContact" type="text" placeholder="+7 (999) 111-22-33" required />
-      </div>
+
       <div class="auth-error" id="manualError" hidden></div>
-      <div style="display: flex; justify-content: flex-end; gap: 8px;">
-        <button type="button" class="btn btn-ghost" id="cancelManualBtn">Отмена</button>
-        <button type="submit" class="btn btn-accent">Записать и закрыть слот</button>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="manualCancel">Отмена</button>
+        <button type="submit" class="btn btn-primary">Создать запись</button>
       </div>
     </form>
   </div>
 
-  <div class="toast-stack" id="toastStack"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script src="./js/store.js"></script>
   <script src="./js/admin.js"></script>

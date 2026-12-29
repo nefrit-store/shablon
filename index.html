@@ -3,545 +3,309 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATELIER PPF — Антигравийная защита и онлайн-запись</title>
+  <title>Шаблон сайта с онлайн-записью — 5 ниш, 4 стиля</title>
   <meta name="author" content="Nezavisim_used (t.me/Nezavisim_used)" />
   <!-- Дизайн и разработка: @Nezavisim_used (https://t.me/Nezavisim_used). Копирование без согласия автора запрещено. -->
-  <meta name="description" content="Полиуретановая защита кузова 190 мкм, интерактивное сравнение ЛКП до и после плёнки, живая онлайн-запись в бокс и личный кабинет владельца студии." />
+  <meta name="description" content="Универсальный шаблон сайта с онлайн-записью по слотам 30 минут, живым расписанием и кабинетом владельца. Автосервис, барбершоп, кинозал, пейнтбол, кардрайвинг." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nefrit-store.github.io/shablon/" />
-  <meta property="og:site_name" content="ATELIER PPF" />
-  <meta property="og:title" content="ATELIER PPF — Защита кузова полиуретаном и онлайн-запись" />
-  <meta property="og:description" content="Интерактивное сравнение участка кузова до/после плёнки 190 мкм, онлайн-запись на свободные окна и кабинет управления для владельца студии." />
+  <meta property="og:title" content="Шаблон сайта с онлайн-записью — выберите нишу и стиль" />
+  <meta property="og:description" content="Живая запись по слотам 30 минут, подсветка длительности услуги, график и кабинет владельца." />
   <meta property="og:image" content="https://nefrit-store.github.io/shablon/assets/panel-gloss.jpg" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Cpath d='M18 46L32 16L46 46' stroke='%23F4F3EE' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cline x1='24' y1='37' x2='40' y2='37' stroke='%23D89B3C' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0D'/%3E%3Crect x='14' y='18' width='36' height='7' rx='3' fill='%23C9A461'/%3E%3Crect x='14' y='30' width='24' height='7' rx='3' fill='%23F3F1EC'/%3E%3Crect x='14' y='42' width='30' height='7' rx='3' fill='%23F3F1EC' fill-opacity='.55'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=Unbounded:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/site.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500;600&family=Manrope:wght@400;500;600&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/themes/premium.css" />
+  <link rel="stylesheet" href="./css/themes/neon.css" />
+  <link rel="stylesheet" href="./css/themes/classic.css" />
+  <link rel="stylesheet" href="./css/themes/afisha.css" />
 </head>
-<body>
-  <!-- HEADER -->
+<body data-theme="premium" data-niche="auto">
+
+  <!-- ШАБЛОННАЯ ПАНЕЛЬ -->
+  <div class="tplbar" id="tplbar" role="region" aria-label="Переключатель шаблона">
+    <div class="tplbar-in">
+      <div class="tplbar-brand">
+        <span class="tpl-dot" aria-hidden="true"></span>
+        <span class="tpl-title">Шаблон</span>
+        <span class="tpl-sep" aria-hidden="true">·</span>
+        <span class="tpl-note">Выберите нишу и стиль</span>
+      </div>
+
+      <div class="tplbar-groups">
+        <div class="tpl-group" role="group" aria-label="Ниша">
+          <div class="tpl-pills" id="nichePills"></div>
+        </div>
+        <span class="tpl-divider" aria-hidden="true"></span>
+        <div class="tpl-group" role="group" aria-label="Стиль">
+          <div class="tpl-pills" id="themePills"></div>
+        </div>
+      </div>
+
+      <div class="tplbar-actions">
+        <a href="./admin.html" class="tpl-link">
+          <span>Кабинет владельца</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener" class="tpl-cta">Заказать сайт</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- НАВИГАЦИЯ САЙТА -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-lockup">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19L12 5L19 19" />
-            <line x1="8.2" y1="14" x2="15.8" y2="14" stroke="#D89B3C" />
-          </svg>
-        </span>
+    <div class="container header-in">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="brandMark">G</span>
         <span class="brand-text">
-          <span class="brand-name" data-bind="brand">ATELIER PPF</span>
-          <span class="brand-sub" data-bind="subtitle">Студия антигравийной защиты и детейлинга</span>
+          <span class="brand-name" id="brandName">Garage 47</span>
+          <span class="brand-tag" id="brandTag">Автосервис и детейлинг</span>
         </span>
       </a>
-
-      <nav class="header-nav" aria-label="Разделы сайта">
-        <a href="#compare">До и после</a>
-        <a href="#layers">Слои плёнки</a>
-        <a href="#services">Услуги и цены</a>
+      <nav class="nav" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a>
         <a href="#booking">Онлайн-запись</a>
+        <a href="#hours">График</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
       </nav>
-
-      <div class="header-actions">
-        <a href="./admin.html" class="owner-link" title="Личный кабинет владельца студии (демо-вход: admin / 2026)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" />
-            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-          </svg>
-          <span class="owner-link-label">Кабинет владельца</span>
-          <span class="owner-badge" id="headerNewCount">2</span>
-        </a>
-        <a href="#booking" class="btn btn-dark btn-sm">Записаться</a>
-      </div>
+      <a href="#booking" class="btn btn-primary btn-sm head-cta">Записаться</a>
     </div>
   </header>
 
-  <!-- SECTION 1: HERO -->
   <main id="top">
-    <section class="hero-section">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy" data-reveal>
-            <div class="live-pill">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span id="heroAvailabilityText">Сегодня свободно 2 окна · Онлайн-запись открыта</span>
-            </div>
-
-            <h1 class="hero-title">Защита кузова полиуретаном. Запись в бокс онлайн</h1>
-
-            <p class="hero-lead">
-              Полиуретановая плёнка 190 мкм с самовосстановлением и подворотом краёв. Выберите класс авто, пакет и свободное окно — бокс бронируется за 40 секунд без звонков.
-            </p>
-
-            <div class="hero-cta-row">
-              <a href="#booking" class="btn btn-dark btn-lg">Записаться на удобное время</a>
-              <a href="#compare" class="btn btn-outline-dark btn-lg">Сравнить ЛКП до и после</a>
-            </div>
-
-            <div class="hero-micro">
-              <span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span data-bind="schedule">Ежедневно 09:00–21:00</span>
-              </span>
-              <span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                Гарантия <span data-bind="warranty">7 лет</span>
-              </span>
-            </div>
+    <!-- HERO + ЖИВОЙ 30-МИНУТНЫЙ ТАЙМЛАЙН -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-indicator">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="heroStatus">Сегодня свободно окон · шаг 30 мин</span>
           </div>
-
-          <div class="hero-visual" data-reveal-car>
-            <div class="hero-car-frame">
-              <img src="./assets/hero-car.jpg" alt="Автомобиль после оклейки полиуретановой плёнкой в студии" class="hero-car-img" width="1344" height="756" />
-            </div>
+          <p class="hero-eyebrow" id="heroEyebrow"></p>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary btn-lg">Выбрать время</a>
+            <a href="#services" class="btn btn-secondary btn-lg">Услуги и цены</a>
           </div>
+          <div class="hero-metrics" id="heroFacts"></div>
         </div>
-      </div>
 
-      <div class="hero-telemetry">
-        <div class="container">
-          <div class="telemetry-grid">
-            <div class="telemetry-cell">
-              <span class="telemetry-val mono">190 мкм</span>
-              <span class="telemetry-lbl">Алифатический полиуретан TPU</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-val mono" data-bind="warrantyBig">7 лет</span>
-              <span class="telemetry-lbl">Гарантия без пожелтения и отслоений</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-val mono" data-bind="boxesBig">2 бокса</span>
-              <span class="telemetry-lbl">Свет Scangrip, чистая зона +22 °C</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-val mono">40 сек</span>
-              <span class="telemetry-lbl">Онлайн-запись на живые свободные окна</span>
-            </div>
-          </div>
-        </div>
+        <div class="hero-visual" id="heroVisual" aria-label="Живое расписание на день"></div>
       </div>
     </section>
 
-    <!-- SECTION 2: MACRO PARTIAL PANEL BEFORE / AFTER PPF COMPARISON -->
-    <section class="compare-section" id="compare">
+    <!-- ДО / ПОСЛЕ PPF (только для автосервиса) -->
+    <section class="sec compare" id="compare" hidden>
       <div class="container">
-        <div class="section-top">
+        <div class="sec-head">
           <div>
-            <div class="section-index">
-              <span class="caliper-tick"></span>
-              <span>01 / Инспекция участка кузова под светом</span>
-            </div>
-            <h2 class="section-title">Участок крыла и капота: без плёнки и под PPF</h2>
-            <p class="section-desc">
-              Потяните ползунок микрометра по фрагменту кузова. Слева — заводской лак после 15 000 км трассы и моек. Справа — тот же участок под полиуретановой плёнкой 190 мкм.
-            </p>
+            <p class="eyebrow">Защитная плёнка PPF</p>
+            <h2 class="sec-title">Один участок кузова без плёнки и под защитой</h2>
+            <p class="sec-lead">Двигайте ползунок. Слева — лак после 15 000 км трассы и моек, справа — защищённая поверхность.</p>
           </div>
-
-          <div class="compare-controls">
-            <div class="seg-group" role="tablist" aria-label="Тип плёнки">
-              <button type="button" class="seg-btn is-active" data-finish-mode="gloss" role="tab" aria-selected="true">Глянец PPF</button>
-              <button type="button" class="seg-btn" data-finish-mode="satin" role="tab" aria-selected="false">Сатин Stealth</button>
-            </div>
-            <button type="button" class="loupe-toggle" id="loupeToggleBtn" aria-pressed="false">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                <line x1="11" y1="8" x2="11" y2="14" />
-                <line x1="8" y1="11" x2="14" y2="11" />
-              </svg>
-              <span>Лупа 2.2×</span>
-            </button>
+          <div class="seg" id="finishSeg" role="group" aria-label="Покрытие плёнки">
+            <button type="button" class="seg-btn is-active" data-finish="gloss">Глянец</button>
+            <button type="button" class="seg-btn" data-finish="satin">Сатин</button>
           </div>
         </div>
-
-        <div class="compare-stage-wrap">
-          <div class="compare-stage" id="compareStage" style="--split: 52%;">
-            <!-- BEFORE LAYER (Raw unprotected paint) -->
-            <div class="compare-layer compare-layer-before">
-              <img src="./assets/panel-before.jpg" alt="Участок кузова без защитной плёнки: паутинка и сколы" id="imgBefore" />
-            </div>
-
-            <!-- AFTER LAYER (PPF Gloss or Satin Stealth) -->
-            <div class="compare-layer compare-layer-after" id="afterLayer">
-              <img src="./assets/panel-gloss.jpg" alt="Тот же участок кузова под полиуретановой плёнкой PPF 190 мкм" id="imgAfter" />
-            </div>
-
-            <div class="compare-badge compare-badge-left">
-              <span class="compare-badge-title">Без плёнки · Голое ЛКП</span>
-              <span class="compare-badge-sub">Паутинка, пескоструй и сколы</span>
-            </div>
-
-            <div class="compare-badge compare-badge-right">
-              <span class="compare-badge-title" id="afterBadgeTitle">Под глянцем · PPF 190 мкм</span>
-              <span class="compare-badge-sub" id="afterBadgeSub">Оптическая глубина и гидрофоб</span>
-            </div>
-
-            <div class="compare-divider" id="compareDivider">
-              <div class="compare-handle" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 3 12 9 6" />
-                  <polyline points="15 6 21 12 15 18" />
-                </svg>
-              </div>
-              <span class="compare-caliper-tag">190 мкм · До / После</span>
-            </div>
-
-            <!-- 2.2x Macro Inspection Loupe -->
-            <div class="macro-loupe" id="macroLoupe" aria-hidden="true">
-              <div class="macro-loupe-layer" id="loupeBefore"></div>
-              <div class="macro-loupe-layer" id="loupeAfter"></div>
-              <div class="macro-loupe-split" id="loupeSplit"></div>
-              <span class="macro-loupe-tag">2.2× ЛКП</span>
-            </div>
+        <div class="cmp-stage" id="cmpStage" style="--split:52%" role="slider" tabindex="0" aria-label="Сравнение до и после оклейки" aria-valuemin="4" aria-valuemax="96" aria-valuenow="52">
+          <img class="cmp-img" src="./assets/panel-before.jpg" alt="Участок кузова без плёнки: паутинка и сколы" />
+          <div class="cmp-after">
+            <img class="cmp-img" id="cmpAfter" src="./assets/panel-gloss.jpg" alt="Тот же участок под защитной плёнкой" />
           </div>
-
-          <div class="compare-hint-bar">
-            <span>Двигайте ползунок мышкой или пальцем · Включите «Лупу 2.2×», чтобы рассмотреть микроструктуру лака и плёнки вблизи</span>
-            <div class="compare-presets">
-              <button type="button" class="preset-chip" data-split-preset="18">Плёнка 82%</button>
-              <button type="button" class="preset-chip" data-split-preset="50">50 / 50</button>
-              <button type="button" class="preset-chip" data-split-preset="82">Без плёнки 82%</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="compare-facts">
-          <div class="fact-card">
-            <div class="fact-title">Удары гравия на трассе</div>
-            <div class="fact-rows">
-              <div class="fact-row">
-                <span class="fact-k">Без плёнки</span>
-                <span class="fact-v-bad">Сколы до грунта уже на 90 км/ч</span>
-              </div>
-              <div class="fact-row">
-                <span class="fact-k">Под PPF 190 мкм</span>
-                <span class="fact-v-good">Эластичный TPU гасит удар до 160 км/ч</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="fact-card">
-            <div class="fact-title">Паутинка после моек</div>
-            <div class="fact-rows">
-              <div class="fact-row">
-                <span class="fact-k">Без плёнки</span>
-                <span class="fact-v-bad">Сетка царапин и мутный блик за 1 сезон</span>
-              </div>
-              <div class="fact-row">
-                <span class="fact-k">Под PPF 190 мкм</span>
-                <span class="fact-v-good">Верхний слой затягивается при +60 °C</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="fact-card">
-            <div class="fact-title">Влага, реагенты и блеск</div>
-            <div class="fact-rows">
-              <div class="fact-row">
-                <span class="fact-k">Без плёнки</span>
-                <span class="fact-v-bad">Вода стоит плёнкой, химия въедается в лак</span>
-              </div>
-              <div class="fact-row">
-                <span class="fact-k">Под PPF 190 мкм</span>
-                <span class="fact-v-good">Угол смачивания 112°, снятие без следов</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: MICROSCOPIC LAYERS -->
-    <section class="layers-section" id="layers">
-      <div class="container">
-        <div class="layers-grid">
-          <div class="layers-photo-card">
-            <img src="./assets/ppf-peel.jpg" alt="Макрофотография прозрачной полиуретановой плёнки PPF 190 мкм на ребре кузова" />
-            <div class="layers-photo-caption">
-              <span>Кромка кузова · оптический алифатический полиуретан</span>
-              <span class="mono" style="color: var(--accent);">190 мкм</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="section-index">
-              <span class="caliper-tick"></span>
-              <span>02 / Архитектура защитного слоя</span>
-            </div>
-            <h2 class="section-title">Три слоя, которые принимают удар вместо родной краски</h2>
-            <p class="section-desc">
-              Не винил и не тонкий гибрид — полноценный полиуретан с термическим самовосстановлением и безопасным снятием.
-            </p>
-
-            <div class="layer-stack" id="layerStack">
-              <button type="button" class="layer-item is-active" data-layer-idx="0">
-                <span class="layer-um">20 мкм</span>
-                <span>
-                  <span class="layer-name">Top Coat · Самовосстановление и гидрофоб</span>
-                  <span class="layer-desc">Затягивает мелкие риски от моек под солнцем или тёплой водой и отталкивает грязь с реагентами.</span>
-                </span>
-              </button>
-
-              <button type="button" class="layer-item" data-layer-idx="1">
-                <span class="layer-um">150 мкм</span>
-                <span>
-                  <span class="layer-name">Алифатический полиуретан TPU</span>
-                  <span class="layer-desc">Основной силовой демпфер. Растягивается на разрыв до 300%, не мутнеет и не желтеет от ультрафиолета.</span>
-                </span>
-              </button>
-
-              <button type="button" class="layer-item" data-layer-idx="2">
-                <span class="layer-um">20 мкм</span>
-                <span>
-                  <span class="layer-name">Оптический акриловый адгезив</span>
-                  <span class="layer-desc">Удерживает кромки с подворотом даже на мойках высокого давления и снимается через 5–7 лет без вреда для лака.</span>
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: SERVICES & LIVE PRICING -->
-    <section class="services-section" id="services">
-      <div class="container">
-        <div class="section-top">
-          <div>
-            <div class="section-index section-index-light">
-              <span class="caliper-tick"></span>
-              <span>03 / Пакеты и точный расчёт</span>
-            </div>
-            <h2 class="section-title">Услуги и стоимость по классу кузова</h2>
-            <p class="section-desc section-desc-light">
-              Выберите класс вашего автомобиля — цены пересчитаются сразу. Любой пакет можно забронировать на свободное окно ниже.
-            </p>
-          </div>
-
-          <div class="class-tabs" id="priceClassTabs" role="tablist" aria-label="Класс автомобиля"></div>
-        </div>
-
-        <div class="services-list" id="servicesList"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: LIVE ONLINE BOOKING CONFIGURATOR -->
-    <section class="booking-section" id="booking">
-      <div class="container">
-        <div class="section-top">
-          <div>
-            <div class="section-index">
-              <span class="caliper-tick"></span>
-              <span>04 / Живая система онлайн-записи</span>
-            </div>
-            <h2 class="section-title">Запишите автомобиль на свободное окно</h2>
-            <p class="section-desc">
-              Расписание синхронизировано с кабинетом студии в реальном времени: занятые и закрытые мастером окна недоступны для выбора.
-            </p>
-          </div>
-
-          <a href="./admin.html" class="btn btn-outline-light btn-sm">Открыть Кабинет владельца ↗</a>
-        </div>
-
-        <div class="booking-layout" id="bookingLayout">
-          <div class="booking-panel" id="bookingFormPanel">
-            <!-- Step 1 -->
-            <div class="step-block">
-              <div class="step-head">
-                <span class="step-label"><span class="step-num">1</span> Класс авто и услуга</span>
-                <span class="step-hint">Расчёт стоимости мгновенный</span>
-              </div>
-              <div class="choice-grid-4" id="bookClassGrid"></div>
-              <div class="choice-grid-2" id="bookServiceGrid"></div>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="step-block">
-              <div class="step-head">
-                <span class="step-label"><span class="step-num">2</span> Свободная дата и время бокса</span>
-                <span class="step-hint" id="selectedDateHint"></span>
-              </div>
-              <div class="day-strip" id="bookDayStrip"></div>
-              <div class="slot-grid" id="bookSlotGrid"></div>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="step-block">
-              <div class="step-head">
-                <span class="step-label"><span class="step-num">3</span> Автомобиль и контакт для подтверждения</span>
-                <span class="step-hint">Без предоплаты</span>
-              </div>
-              <div class="form-grid-2">
-                <div class="field">
-                  <label for="bookCarModel">Марка и модель авто</label>
-                  <input id="bookCarModel" type="text" placeholder="Например: BMW X5 G05 или Geely Monjaro" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label for="bookClientName">Ваше имя</label>
-                  <input id="bookClientName" type="text" placeholder="Как к вам обращаться" autocomplete="name" />
-                </div>
-                <div class="field">
-                  <label for="bookContact">Телефон или Telegram</label>
-                  <input id="bookContact" type="text" placeholder="+7 (999) 000-00-00 или @username" autocomplete="tel" />
-                </div>
-                <div class="field">
-                  <label for="bookFinishSelect">Финиш плёнки</label>
-                  <div class="seg-group" style="height: 44px; width: 100%; justify-content: space-between;" id="bookFinishToggle">
-                    <button type="button" class="seg-btn is-active" data-book-finish="gloss" style="flex: 1;">Глянец PPF</button>
-                    <button type="button" class="seg-btn" data-book-finish="satin" style="flex: 1;">Сатин Stealth</button>
-                  </div>
-                </div>
-              </div>
-              <div class="field">
-                <label for="bookComment">Комментарий мастеру (необязательно)</label>
-                <textarea id="bookComment" placeholder="Например: машина новая из салона, хотим добавить оклейку глянцевых стоек"></textarea>
-              </div>
-              <div class="form-error" id="bookingError" hidden></div>
-            </div>
-          </div>
-
-          <!-- Success Confirmation Panel (hidden until submit) -->
-          <div class="booking-success" id="bookingSuccessPanel" hidden>
-            <span class="success-badge">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              Запись подтверждена · <span class="mono" id="confirmedCode">#AP-4093</span>
+          <span class="cmp-tag cmp-tag-l">Без плёнки</span>
+          <span class="cmp-tag cmp-tag-r" id="cmpTagR">Под плёнкой · глянец</span>
+          <div class="cmp-line" aria-hidden="true">
+            <span class="cmp-knob">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
             </span>
-            <h3 style="margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 500;" id="confirmedHeadline">Окно забронировано в боксе</h3>
-            <div class="summary-rows" id="confirmedDetails"></div>
-
-            <div class="owner-bridge-box">
-              <div>
-                <div style="font-size: 14px; font-weight: 600; color: var(--ink-light); margin-bottom: 4px;">
-                  Вы владелец студии и тестируете этот сайт?
-                </div>
-                <div style="font-size: 13px; color: var(--ink-light-2);">
-                  Эта заявка уже появилась в Кабинете владельца (вход: <span class="mono" style="color: var(--accent);">admin / 2026</span>). Там можно подтвердить её, закрыть слоты и поменять цены.
-                </div>
-              </div>
-              <a href="./admin.html" class="btn btn-accent">Открыть Кабинет владельца →</a>
-            </div>
-
-            <div>
-              <button type="button" class="btn btn-outline-light btn-sm" id="bookAnotherBtn">Записать ещё один автомобиль</button>
-            </div>
           </div>
-
-          <!-- Sticky Summary Sidebar -->
-          <aside class="summary-card" id="bookingSummaryCard">
-            <div class="summary-head">
-              <span class="summary-title">Ваша бронь</span>
-              <span class="mono" style="font-size: 12px; color: var(--accent);" id="summaryStatusLabel">Слот выбран</span>
-            </div>
-
-            <div class="summary-rows">
-              <div class="summary-row">
-                <span class="summary-k">Услуга</span>
-                <span class="summary-v" id="sumService">—</span>
-              </div>
-              <div class="summary-row">
-                <span class="summary-k">Класс авто</span>
-                <span class="summary-v" id="sumClass">—</span>
-              </div>
-              <div class="summary-row">
-                <span class="summary-k">Финиш</span>
-                <span class="summary-v" id="sumFinish">Глянец PPF</span>
-              </div>
-              <div class="summary-row">
-                <span class="summary-k">Дата и время</span>
-                <span class="summary-v mono" id="sumSlot">—</span>
-              </div>
-              <div class="summary-row">
-                <span class="summary-k">Срок работы</span>
-                <span class="summary-v mono" id="sumDuration">—</span>
-              </div>
-            </div>
-
-            <div class="summary-total-box">
-              <span class="summary-k">Ориентировочно</span>
-              <span class="summary-total-val num" id="sumPrice">—</span>
-            </div>
-
-            <button type="button" class="btn btn-accent btn-lg" id="submitBookingBtn" style="width: 100%;">
-              Забронировать окно
-            </button>
-
-            <div class="summary-note">
-              Оплата после осмотра автомобиля в боксе. После нажатия окно мгновенно фиксируется в расписании студии и кабинете мастера.
-            </div>
-          </aside>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: FOR STUDIO OWNERS -->
-    <section class="owner-pitch-section">
+    <!-- УСЛУГИ -->
+    <section class="sec sec-alt" id="services">
       <div class="container">
-        <div class="section-index section-index-light">
-          <span class="caliper-tick"></span>
-          <span>05 / Для руководителя детейлинг-студии</span>
-        </div>
-        <h2 class="section-title">Не очередная визитка, а рабочая система записи</h2>
-        <p class="section-desc section-desc-light">
-          Попробуйте прямо сейчас: сделайте тестовую запись выше, затем зайдите в закрытый кабинет владельца, закройте любое окно или измените прайс — сайт перестроится мгновенно.
-        </p>
-
-        <div class="pitch-grid">
-          <div class="pitch-card">
-            <span class="pitch-num">01 / Расписание боксов</span>
-            <h3>Живые слоты без накладок</h3>
-            <p>Клиент сразу видит, какие окна свободны сегодня и на неделе. Вы в один клик закрываете занятые часы и выходные с телефона.</p>
-          </div>
-          <div class="pitch-card">
-            <span class="pitch-num">02 / Кабинет по паролю</span>
-            <h3>Полный контроль цен и услуг</h3>
-            <p>Не нужно звать программиста, чтобы поднять прайс или поменять телефон — всё редактируется прямо в кабинете за 10 секунд.</p>
-          </div>
-          <div class="pitch-card">
-            <span class="pitch-num">03 / Запись 24/7</span>
-            <h3>Клиенты записываются, пока вы спите</h3>
-            <p>Клиент выбирает окно сам — вечером, ночью или в выходной, без звонков и переписки. Утром вы просто открываете кабинет и видите новые записи.</p>
-          </div>
-        </div>
-
-        <div class="owner-cta-bar">
+        <div class="sec-head">
           <div>
-            <div style="font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 6px;">
-              Проверьте Кабинет владельца вживую
+            <p class="eyebrow">Услуги и цены</p>
+            <h2 class="sec-title">Прайс с длительностью в расписании</h2>
+            <p class="sec-lead">Для каждой услуги задано точное время выполнения — расписание автоматически подбирает подходящие непрерывные интервалы.</p>
+          </div>
+        </div>
+        <div class="svc-list" id="svcList"></div>
+      </div>
+    </section>
+
+    <!-- СТУДИЯ ОНЛАЙН-ЗАПИСИ -->
+    <section class="sec" id="booking">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Онлайн-запись</p>
+            <h2 class="sec-title">Выберите услугу, дату и удобный интервал</h2>
+            <p class="sec-lead" id="bkLead">Окна с шагом 30 минут. Наведите на любое свободное время, чтобы увидеть полный интервал услуги.</p>
+          </div>
+        </div>
+
+        <div class="bk-grid" id="bkWrap">
+          <div class="bk-studio card">
+            <div class="bk-step">
+              <div class="bk-step-head">
+                <span class="bk-step-num mono">01</span>
+                <h3 class="bk-step-title">Услуга</h3>
+                <span class="bk-step-meta mono" id="bkSvcMeta"></span>
+              </div>
+              <div class="svc-chips" id="bkServices"></div>
             </div>
-            <div style="font-size: 14px; color: var(--ink-light-2);">
-              Демо-доступ открыт по логину <span class="mono" style="color: var(--accent);">admin</span> и паролю <span class="mono" style="color: var(--accent);">2026</span> — все правки сразу видны на этом сайте.
+
+            <div class="bk-step">
+              <div class="bk-step-head">
+                <span class="bk-step-num mono">02</span>
+                <h3 class="bk-step-title">Дата</h3>
+                <span class="bk-step-meta" id="bkDayMeta">14 дней вперёд</span>
+              </div>
+              <div class="day-strip" id="bkDays"></div>
+              <p class="bk-day-note" id="bkDayNote"></p>
+            </div>
+
+            <div class="bk-step">
+              <div class="bk-step-head">
+                <span class="bk-step-num mono">03</span>
+                <h3 class="bk-step-title">Время</h3>
+                <span class="bk-step-meta mono" id="bkStepLabel">шаг 30 мин</span>
+              </div>
+              <div class="slot-toolbar" id="bkSlotToolbar"></div>
+              <div class="slot-grid" id="bkSlots"></div>
+              <div class="slot-legend">
+                <span><i class="lg lg-free"></i>Свободно</span>
+                <span><i class="lg lg-span"></i>Выбранный интервал</span>
+                <span><i class="lg lg-busy"></i>Занято</span>
+                <span><i class="lg lg-off"></i>Закрыто или не хватает времени</span>
+              </div>
+            </div>
+
+            <div class="bk-step">
+              <div class="bk-step-head">
+                <span class="bk-step-num mono">04</span>
+                <h3 class="bk-step-title">Контакты</h3>
+                <span class="bk-step-meta">Подтверждение сразу</span>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fName">Имя</label>
+                  <input id="fName" type="text" autocomplete="name" placeholder="Ваше имя" />
+                </div>
+                <div class="field">
+                  <label for="fContact">Телефон или Telegram</label>
+                  <input id="fContact" type="text" autocomplete="tel" placeholder="+7 (999) 000-00-00 или @username" />
+                </div>
+                <div class="field field-wide">
+                  <label for="fExtra" id="fExtraLabel">Дополнительно</label>
+                  <input id="fExtra" type="text" />
+                </div>
+              </div>
+              <p class="form-error" id="bkError" hidden></p>
             </div>
           </div>
-          <a href="./admin.html" class="btn btn-light btn-lg">Войти в Кабинет владельца →</a>
+
+          <aside class="bk-summary card" id="bkSummary"></aside>
+
+          <div class="bk-ticket card" id="bkDone" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ГРАФИК РАБОТЫ -->
+    <section class="sec sec-alt" id="hours">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">График работы</p>
+            <h2 class="sec-title">Часы и особые даты</h2>
+            <p class="sec-lead" id="hoursLead"></p>
+          </div>
+        </div>
+        <div class="hours-grid">
+          <div class="card hours-card" id="hoursTable"></div>
+          <div class="card hours-card" id="hoursSpecial"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="sec" id="reviews">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Отзывы клиентов</p>
+            <h2 class="sec-title">Оценки на Яндекс Картах</h2>
+          </div>
+        </div>
+        <div id="reviewsBox"></div>
+      </div>
+    </section>
+
+    <!-- ДЛЯ ВЛАДЕЛЬЦА -->
+    <section class="sec sec-alt" id="owner">
+      <div class="container">
+        <div class="owner-panel card">
+          <div class="owner-copy">
+            <p class="eyebrow">Для владельца бизнеса</p>
+            <h2 class="sec-title">Готовый сайт с онлайн-записью и личным кабинетом</h2>
+            <ul class="owner-list">
+              <li>
+                <span class="owner-item-title">Расписание по вашему графику</span>
+                <span class="owner-item-desc">Часы работы по дням недели, выходные, особые даты, шаг 15, 30 или 60 минут и точное число параллельных записей.</span>
+              </li>
+              <li>
+                <span class="owner-item-title">Кабинет управления с телефона</span>
+                <span class="owner-item-desc">Подтверждайте заявки, закрывайте отдельные окна в один клик, меняйте услуги и цены — изменения сразу видны на сайте.</span>
+              </li>
+              <li>
+                <span class="owner-item-title">Ваш бренд и отзывы с Яндекс Карт</span>
+                <span class="owner-item-desc">Название, адрес, контакты, выбранный визуальный стиль и редактируемые отзывы вашей организации.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="owner-actions">
+            <a href="./admin.html" class="btn btn-primary btn-lg">Открыть кабинет владельца</a>
+            <div class="owner-creds">
+              <span>Демо-доступ</span>
+              <span class="keycap mono">admin</span>
+              <span class="owner-creds-sep">/</span>
+              <span class="keycap mono">2026</span>
+            </div>
+            <p class="owner-hint">Любое изменение в кабинете мгновенно синхронизируется с этим сайтом.</p>
+            <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener" class="btn btn-secondary">Заказать сайт: @Nezavisim_used</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <div style="font-family: var(--font-display); font-size: 14px; color: var(--ink-light); margin-bottom: 4px;" data-bind="brand">ATELIER PPF</div>
-        <div style="font-size: 13px; color: var(--ink-light-3);" data-bind="address">ул. Автозаводская, 24 · Боксы №1–2</div>
+  <footer class="footer" id="contacts">
+    <div class="container footer-in">
+      <div class="footer-brand-col">
+        <div class="footer-brand" id="ftName"></div>
+        <div class="footer-line" id="ftAddress"></div>
       </div>
-
-      <div class="footer-meta">
-        <span class="mono" data-bind="phone">+7 (999) 240-18-90</span>
-        <span class="mono" data-bind="telegram">@atelier_ppf_studio</span>
-        <span data-bind="schedule">Ежедневно 09:00–21:00</span>
-        <a href="./admin.html" style="color: var(--accent); font-weight: 500;">Кабинет владельца ↗</a>
-      </div>
+      <div class="footer-meta-col" id="ftContacts"></div>
     </div>
-    <div class="container" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-light-3);">
-      <span>© 2026 · Шаблон защищён авторским правом</span>
-      <span>Дизайн и разработка — <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener" style="color: var(--ink-light);">@Nezavisim_used</a></span>
+    <div class="container footer-bottom">
+      <span>© 2026 · Дизайн и разработка — <a href="https://t.me/Nezavisim_used" target="_blank" rel="noopener">@Nezavisim_used</a></span>
+      <a href="./admin.html" class="footer-admin-link">
+        <span>Кабинет владельца</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
     </div>
   </footer>
 
-  <script src="./vendor/gsap.min.js"></script>
-  <script src="./vendor/ScrollTrigger.min.js"></script>
   <script src="./js/store.js"></script>
   <script src="./js/site.js"></script>
 </body>

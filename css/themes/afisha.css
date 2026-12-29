@@ -1,0 +1,504 @@
+/* ==========================================================================
+   Theme: Afisha (Афиша)
+   Direction: Modern Swiss International Typographic Poster / MoMA Gallery Print
+   Scoped strictly under body[data-theme="afisha"]
+   ========================================================================== */
+
+body[data-theme="afisha"] {
+  /* Crisp gallery chalk paper & stark white exhibition cards (zero yellow cartoon) */
+  --bg: #F3F2ED;
+  --bg-alt: #EAE8E1;
+  --surface: #FFFFFF;
+  --surface-raised: #ECEAE3;
+  --surface-subtle: #F7F6F2;
+
+  /* Architectural dark ink ramp (>= 4.5:1 on white, chalk, and bg-alt) */
+  --ink: #111113;
+  --ink-2: #4A4A50;
+  --ink-3: #65656D;
+
+  /* Clean 1.5px architectural rules: 22% resting, solid #111113 on active/focus */
+  --line: rgba(17, 17, 19, 0.22);
+  --line-strong: #111113;
+  --border-w: 1.5px;
+
+  /* Sharp Swiss International Vermilion (#D8361E with #FFFFFF = 4.70:1) */
+  --accent: #D8361E;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(216, 54, 30, 0.08);
+  --accent-border: #D8361E;
+  /* Deeper vermilion ink for text-only marks on chalk/stone (>= 5.0:1 everywhere) */
+  --afisha-accent-text: #B82914;
+
+  /* Bold Swiss Vermilion Primary CTA */
+  --btn-bg: #D8361E;
+  --btn-bg-hover: #BD2B16;
+  --btn-ink: #FFFFFF;
+  --btn-highlight: none;
+
+  /* Disciplined print semantic colors (>= 4.5:1 on all light surfaces) */
+  --pos: #157347;
+  --pos-soft: rgba(21, 115, 71, 0.09);
+  --neg: #B82914;
+  --neg-soft: rgba(184, 41, 20, 0.09);
+  --warn: #945B00;
+
+  /* Architectural exhibition colophon footer */
+  --footer-bg: #111113;
+  --footer-ink: #F3F2ED;
+  --footer-ink-2: #B4B4BC;
+  --footer-line: rgba(243, 242, 237, 0.16);
+
+  /* Condensed Swiss grotesque display + Cyrillic neo-grotesque interface + Mono */
+  --font-sans: 'Golos Text', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-display: 'Oswald', 'Space Grotesk', 'Golos Text', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.015em;
+  --display-lh: 1.04;
+  --hero-size: clamp(38px, 4.8vw, 62px);
+
+  /* Sharp 2px-4px architectural corners, zero comic 6px offset drop shadows */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --focus-ring: 0 0 0 2px #F3F2ED, 0 0 0 4px #111113;
+}
+
+/* Header: gallery chalk sheet with 1.5px architectural rule */
+body[data-theme="afisha"] .site-header {
+  background-color: #F3F2ED;
+  border-bottom: 1.5px solid var(--line);
+}
+
+body[data-theme="afisha"] .brand-mark {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+body[data-theme="afisha"] .brand-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+body[data-theme="afisha"] .nav a {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+body[data-theme="afisha"] .nav a:hover {
+  color: var(--ink);
+}
+
+/* Buttons: bold vermilion primary, crisp white-sheet secondary, zero comic drop shadow */
+body[data-theme="afisha"] .btn-primary {
+  border-color: var(--btn-bg);
+}
+
+body[data-theme="afisha"] .btn-primary:hover:not(:disabled) {
+  border-color: var(--btn-bg-hover);
+}
+
+body[data-theme="afisha"] .btn-secondary {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+body[data-theme="afisha"] .btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+  border-color: var(--line-strong);
+}
+
+body[data-theme="afisha"] .btn-ghost {
+  background-color: transparent;
+  color: var(--ink-2);
+  border-color: var(--line);
+}
+
+body[data-theme="afisha"] .btn-ghost:hover:not(:disabled) {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+/* Large display poster headlines: disciplined weight 500, tight tracking, sentence case */
+body[data-theme="afisha"] .hero-title,
+body[data-theme="afisha"] .sec-title,
+body[data-theme="afisha"] .done-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-lh);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .eyebrow {
+  font-family: var(--font-mono);
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+body[data-theme="afisha"] .hero-eyebrow {
+  font-family: var(--font-mono);
+  color: var(--afisha-accent-text);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Live availability mark in Swiss International Vermilion */
+body[data-theme="afisha"] .status-indicator {
+  background-color: var(--surface);
+  border-color: var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .status-indicator .status-dot {
+  background-color: var(--accent);
+  border-radius: 1px;
+}
+
+/* Hero metrics under architectural solid rule */
+body[data-theme="afisha"] .hero-metrics {
+  border-top: 1.5px solid var(--line-strong);
+}
+
+/* Hero interactive 30-min exhibition timetable */
+body[data-theme="afisha"] .hero-widget {
+  background-color: var(--surface);
+  border-color: var(--line);
+  border-top: 3px solid var(--line-strong);
+  box-shadow: none;
+}
+
+body[data-theme="afisha"] .hw-day-switch {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+}
+
+body[data-theme="afisha"] .hw-day-btn.is-active {
+  background-color: var(--ink);
+  color: #FFFFFF;
+}
+
+body[data-theme="afisha"] .hw-tab {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+body[data-theme="afisha"] .hw-tab:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background-color: var(--surface-subtle);
+}
+
+body[data-theme="afisha"] .hw-tab.is-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+body[data-theme="afisha"] .hw-tab.is-active .hw-tab-dur {
+  color: #FFFFFF;
+  opacity: 0.85;
+}
+
+body[data-theme="afisha"] .hw-load {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+}
+
+body[data-theme="afisha"] .hw-load-fill,
+body[data-theme="afisha"] .day-load-fill {
+  background-color: var(--accent);
+}
+
+body[data-theme="afisha"] .hw-slot.is-free {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .hw-slot.is-free:hover {
+  border-color: var(--line-strong);
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .hw-slot.is-preview {
+  background-color: var(--surface-raised);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .hw-slot.is-preview .hw-slot-sub {
+  color: var(--ink-2);
+}
+
+body[data-theme="afisha"] .hw-slot.is-span {
+  background-color: rgba(216, 54, 30, 0.09);
+  border-color: var(--accent);
+  color: var(--afisha-accent-text);
+}
+
+body[data-theme="afisha"] .hw-slot.is-span .hw-slot-sub {
+  color: var(--afisha-accent-text);
+}
+
+body[data-theme="afisha"] .hw-slot.is-selected,
+body[data-theme="afisha"] .hw-slot.is-preview-start {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Pure white sub-label on #D8361E preserves full 4.70:1 WCAG contrast */
+body[data-theme="afisha"] .hw-slot.is-selected .hw-slot-sub,
+body[data-theme="afisha"] .hw-slot.is-preview-start .hw-slot-sub {
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+/* Services list */
+body[data-theme="afisha"] .svc-row {
+  background-color: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+body[data-theme="afisha"] .svc-row:hover {
+  border-color: var(--line-strong);
+}
+
+/* Booking Studio */
+body[data-theme="afisha"] .bk-studio {
+  background-color: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+body[data-theme="afisha"] .bk-step-num {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+body[data-theme="afisha"] .svc-chip {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .svc-chip:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--line-strong);
+}
+
+body[data-theme="afisha"] .svc-chip.is-selected {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* 14-day calendar strip */
+body[data-theme="afisha"] .day-card {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .day-card:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+  border-color: var(--line-strong);
+}
+
+body[data-theme="afisha"] .day-card.is-special:not(.is-selected) {
+  border-color: var(--line-strong);
+  background-color: var(--surface-subtle);
+}
+
+body[data-theme="afisha"] .day-card.is-closed {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+body[data-theme="afisha"] .day-card.is-selected {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+body[data-theme="afisha"] .day-card.is-selected .day-load-fill {
+  background-color: var(--accent);
+}
+
+body[data-theme="afisha"] .bk-special-pill {
+  background-color: var(--surface);
+  border-color: var(--accent);
+  color: var(--afisha-accent-text);
+}
+
+/* 30-min slot grid (disabled states declared before active/preview spans) */
+body[data-theme="afisha"] .slot-btn {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .slot-btn.is-busy {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+body[data-theme="afisha"] .slot-btn.is-off {
+  background-color: transparent;
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+
+body[data-theme="afisha"] .slot-btn.is-free:hover {
+  border-color: var(--line-strong);
+  background-color: var(--surface-subtle);
+}
+
+body[data-theme="afisha"] .slot-btn.is-preview-start,
+body[data-theme="afisha"] .slot-btn.is-preview-single {
+  background-color: var(--surface-raised);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .slot-btn.is-preview-mid,
+body[data-theme="afisha"] .slot-btn.is-preview-end {
+  background-color: var(--surface-subtle);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .slot-btn.is-span-mid,
+body[data-theme="afisha"] .slot-btn.is-span-end {
+  background-color: rgba(216, 54, 30, 0.09);
+  border-color: var(--accent);
+  color: var(--afisha-accent-text);
+}
+
+body[data-theme="afisha"] .slot-btn.is-span-mid .slot-sub,
+body[data-theme="afisha"] .slot-btn.is-span-end .slot-sub {
+  color: var(--afisha-accent-text);
+  opacity: 1;
+}
+
+body[data-theme="afisha"] .slot-btn.is-selected,
+body[data-theme="afisha"] .slot-btn.is-span-start,
+body[data-theme="afisha"] .slot-btn.is-span-single,
+body[data-theme="afisha"] .slot-btn.is-span-start.is-preview-start,
+body[data-theme="afisha"] .slot-btn.is-span-single.is-preview-single {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Pure white sub-label on #D8361E preserves full 4.70:1 WCAG contrast */
+body[data-theme="afisha"] .slot-btn.is-selected .slot-sub,
+body[data-theme="afisha"] .slot-btn.is-span-start .slot-sub,
+body[data-theme="afisha"] .slot-btn.is-span-single .slot-sub {
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+/* Inputs: 22% resting rule snapping to solid #111113 on hover & focus */
+body[data-theme="afisha"] .field input {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="afisha"] .field input:hover,
+body[data-theme="afisha"] .field input:focus {
+  border-color: var(--line-strong);
+  background-color: var(--surface);
+}
+
+/* Sticky summary & exhibition admission pass */
+body[data-theme="afisha"] .bk-summary {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+body[data-theme="afisha"] .bk-ticket {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+  border-top: 4px solid var(--accent);
+  box-shadow: none;
+}
+
+/* Hours, Reviews, Owner panel */
+body[data-theme="afisha"] .hours-card,
+body[data-theme="afisha"] .rv-summary,
+body[data-theme="afisha"] .rv-card,
+body[data-theme="afisha"] .owner-panel {
+  background-color: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+body[data-theme="afisha"] .hrs-table tr.is-today {
+  background-color: rgba(216, 54, 30, 0.06);
+  color: var(--afisha-accent-text);
+}
+
+body[data-theme="afisha"] .rv-ava {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  border-radius: var(--radius-xs);
+  color: #FFFFFF;
+}
+
+body[data-theme="afisha"] .owner-actions {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+}
+
+/* Auto PPF Compare section: dark exhibition gallery room */
+body[data-theme="afisha"] .compare {
+  background-color: #111113;
+  color: #F3F2ED;
+  border-top: 1.5px solid #111113;
+  border-bottom: 1.5px solid #111113;
+}
+
+body[data-theme="afisha"] .compare .eyebrow {
+  color: currentColor;
+  opacity: 0.72;
+}
+
+body[data-theme="afisha"] .compare .sec-title {
+  color: #F3F2ED;
+}
+
+body[data-theme="afisha"] .compare .seg-btn.is-active {
+  background-color: #FFFFFF;
+  color: #111113;
+}
+
+body[data-theme="afisha"] .compare .cmp-stage {
+  border-color: rgba(243, 242, 237, 0.22);
+  border-radius: var(--radius-md);
+}

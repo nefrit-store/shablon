@@ -1,0 +1,596 @@
+/* ==========================================================================
+   Theme: Премиум (body[data-theme="premium"])
+   Direction: Architectural Obsidian & Brushed Titanium Luxury Dark Studio
+   Strict unslop tokens — zero glows, zero gradients, >= 4.5:1 contrast.
+   ========================================================================== */
+
+body[data-theme="premium"] {
+  /* Surfaces: stepped obsidian matte ramp */
+  --bg: #0B0B0D;
+  --bg-alt: #121215;
+  --surface: #19191D;
+  --surface-raised: #222228;
+  --surface-subtle: #141418;
+
+  /* Ink: warm alabaster & brushed titanium scale (all >= 4.5:1 on surfaces) */
+  --ink: #F3F1EC;
+  --ink-2: #A4A19A;
+  --ink-3: #8E8A82;
+
+  /* Hairlines */
+  --line: rgba(243, 241, 236, 0.085);
+  --line-strong: rgba(243, 241, 236, 0.165);
+  --border-w: 1px;
+
+  /* Calibrated champagne-titanium accent (8.40:1 contrast with #0B0B0D ink) */
+  --accent: #C9A461;
+  --accent-ink: #0B0B0D;
+  --accent-soft: rgba(201, 164, 97, 0.14);
+  --accent-border: rgba(201, 164, 97, 0.50);
+
+  /* Primary CTA: machined alabaster with deep obsidian ink (17.42:1) */
+  --btn-bg: #F3F1EC;
+  --btn-bg-hover: #FFFFFF;
+  --btn-ink: #0B0B0D;
+  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
+  /* Semantic roles (toned to obsidian ramp, >= 5.3:1 on cards) */
+  --pos: #4CC38A;
+  --pos-soft: rgba(76, 195, 138, 0.12);
+  --neg: #E5656A;
+  --neg-soft: rgba(229, 101, 106, 0.12);
+  --warn: #D6A856;
+
+  /* Footer plinth */
+  --footer-bg: #08080A;
+  --footer-ink: #F3F1EC;
+  --footer-ink-2: #A4A19A;
+  --footer-line: rgba(243, 241, 236, 0.085);
+
+  /* Editorial Cyrillic typography (Lora 500 ONLY on large display headlines) */
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-display: 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.022em;
+  --display-lh: 1.08;
+  --hero-size: clamp(36px, 4.4vw, 56px);
+
+  /* Nested architectural radii & quiet dark-surface depth */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: inset 0 1px 0 rgba(243, 241, 236, 0.055);
+  --shadow-md: inset 0 1px 0 rgba(243, 241, 236, 0.075), 0 20px 44px -28px rgba(0, 0, 0, 0.80);
+  --focus-ring: 0 0 0 2px #0B0B0D, 0 0 0 4px #C9A461;
+
+  color-scheme: dark;
+}
+
+/* Header & Brand Mark: brushed obsidian plate */
+body[data-theme="premium"] .site-header {
+  background-color: var(--bg);
+  border-bottom-color: var(--line);
+}
+
+body[data-theme="premium"] .brand-mark {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 1px 0 rgba(243, 241, 236, 0.12);
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+body[data-theme="premium"] .brand-name {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+body[data-theme="premium"] .nav a {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+body[data-theme="premium"] .nav a:hover {
+  color: var(--ink);
+}
+
+/* Buttons: solid alabaster primary with crisp top specular hairline, zero gradients */
+body[data-theme="premium"] .btn-primary {
+  background-color: var(--btn-bg);
+  background-image: none;
+  color: var(--btn-ink);
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow: var(--btn-highlight);
+  font-weight: 500;
+}
+
+body[data-theme="premium"] .btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-bg-hover);
+  color: var(--btn-ink);
+}
+
+body[data-theme="premium"] .btn-secondary {
+  background-color: var(--surface-raised);
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: inset 0 1px 0 rgba(243, 241, 236, 0.08);
+  font-weight: 500;
+}
+
+body[data-theme="premium"] .btn-secondary:hover:not(:disabled) {
+  background-color: #2A2A31;
+  border-color: rgba(243, 241, 236, 0.26);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .btn-ghost {
+  background-color: transparent;
+  color: var(--ink-2);
+  border-color: var(--line-strong);
+  font-weight: 500;
+}
+
+body[data-theme="premium"] .btn-ghost:hover:not(:disabled) {
+  background-color: var(--surface-raised);
+  border-color: rgba(243, 241, 236, 0.26);
+  color: var(--ink);
+}
+
+/* Editorial Hero: calm space, weight 500 serif headline, zero underlines or glows */
+body[data-theme="premium"] .hero {
+  background-color: var(--bg);
+  background-image: none;
+}
+
+body[data-theme="premium"] .hero-title,
+body[data-theme="premium"] .sec-title,
+body[data-theme="premium"] .done-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  text-shadow: none;
+}
+
+body[data-theme="premium"] .hero-title .hl,
+body[data-theme="premium"] .hero-title em,
+body[data-theme="premium"] .hero-title span {
+  text-decoration: none;
+  font-style: normal;
+  text-shadow: none;
+}
+
+body[data-theme="premium"] .hero-eyebrow,
+body[data-theme="premium"] .eyebrow {
+  color: var(--accent);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+body[data-theme="premium"] .status-indicator {
+  background-color: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-2);
+}
+
+/* Hero Live 30-Min Timeline Widget: obsidian architectural console */
+body[data-theme="premium"] .hero-widget {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+body[data-theme="premium"] .hw-day-switch {
+  background-color: var(--bg-alt);
+  border-color: var(--line);
+}
+
+body[data-theme="premium"] .hw-day-btn.is-active {
+  background-color: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(243, 241, 236, 0.10);
+}
+
+body[data-theme="premium"] .hw-tab {
+  background-color: var(--surface-subtle);
+  color: var(--ink-2);
+  border-color: var(--line);
+}
+
+body[data-theme="premium"] .hw-tab:hover {
+  background-color: var(--surface-raised);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .hw-tab.is-active {
+  background-color: var(--surface-raised);
+  color: var(--ink);
+  border-color: var(--accent-border);
+  box-shadow: inset 0 1px 0 rgba(243, 241, 236, 0.10);
+}
+
+body[data-theme="premium"] .hw-tab.is-active .hw-tab-dur {
+  color: var(--accent);
+  opacity: 1;
+}
+
+body[data-theme="premium"] .hw-load {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+}
+
+body[data-theme="premium"] .hw-load-fill,
+body[data-theme="premium"] .day-load-fill {
+  background-color: var(--accent);
+}
+
+/* Hero slots: disabled states first, then free/preview/selected */
+body[data-theme="premium"] .hw-slot {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .hw-slot.is-busy,
+body[data-theme="premium"] .hw-slot.is-blocked,
+body[data-theme="premium"] .hw-slot.is-short {
+  background-color: rgba(11, 11, 13, 0.45);
+  border-color: rgba(243, 241, 236, 0.05);
+  color: var(--ink-3);
+  opacity: 0.56;
+}
+
+body[data-theme="premium"] .hw-slot.is-busy {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(243, 241, 236, 0.015) 0 6px,
+    rgba(243, 241, 236, 0.055) 6px 7px
+  );
+}
+
+body[data-theme="premium"] .hw-slot.is-free:hover {
+  background-color: var(--surface-raised);
+  border-color: var(--accent-border);
+}
+
+body[data-theme="premium"] .hw-slot.is-preview,
+body[data-theme="premium"] .hw-slot.is-span {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .hw-slot.is-preview .hw-slot-sub,
+body[data-theme="premium"] .hw-slot.is-span .hw-slot-sub {
+  color: var(--ink-2);
+}
+
+body[data-theme="premium"] .hw-slot.is-selected,
+body[data-theme="premium"] .hw-slot.is-preview-start {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+body[data-theme="premium"] .hw-slot.is-selected .hw-slot-time,
+body[data-theme="premium"] .hw-slot.is-preview-start .hw-slot-time {
+  color: var(--accent-ink);
+}
+
+body[data-theme="premium"] .hw-slot.is-selected .hw-slot-sub,
+body[data-theme="premium"] .hw-slot.is-preview-start .hw-slot-sub {
+  color: #1A1610;
+  opacity: 1;
+}
+
+body[data-theme="premium"] .hw-slot.is-selected .hw-slot-dot,
+body[data-theme="premium"] .hw-slot.is-preview-start .hw-slot-dot {
+  background-color: rgba(11, 11, 13, 0.32);
+  opacity: 1;
+}
+
+body[data-theme="premium"] .hw-slot.is-selected .hw-slot-dot.is-avail,
+body[data-theme="premium"] .hw-slot.is-preview-start .hw-slot-dot.is-avail {
+  background-color: var(--accent-ink);
+  opacity: 1;
+}
+
+/* Auto PPF Compare Section: obsidian studio stage */
+body[data-theme="premium"] .compare {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+body[data-theme="premium"] .compare .eyebrow {
+  color: var(--accent);
+  opacity: 1;
+}
+
+body[data-theme="premium"] .compare .sec-lead {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+body[data-theme="premium"] .compare .seg {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+}
+
+body[data-theme="premium"] .compare .seg-btn {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+body[data-theme="premium"] .compare .seg-btn:hover {
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .compare .seg-btn.is-active {
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
+}
+
+body[data-theme="premium"] .cmp-stage {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+body[data-theme="premium"] .cmp-tag-r {
+  border-color: var(--accent-border);
+  color: #E7CCA0;
+}
+
+body[data-theme="premium"] .cmp-knob {
+  background-color: #0B0B0D;
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Services list: quiet architectural rows */
+body[data-theme="premium"] .svc-row {
+  background-color: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+body[data-theme="premium"] .svc-row:hover {
+  background-color: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+
+body[data-theme="premium"] .svc-price {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Booking Studio & Panels: matte obsidian stepping */
+body[data-theme="premium"] .card,
+body[data-theme="premium"] .bk-studio,
+body[data-theme="premium"] .bk-summary,
+body[data-theme="premium"] .hours-card,
+body[data-theme="premium"] .rv-summary,
+body[data-theme="premium"] .rv-card,
+body[data-theme="premium"] .owner-panel {
+  box-shadow: var(--shadow-sm);
+}
+
+body[data-theme="premium"] .bk-step-num {
+  background-color: var(--surface-raised);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+body[data-theme="premium"] .svc-chip {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .svc-chip:hover {
+  background-color: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+
+body[data-theme="premium"] .svc-chip.is-selected {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(201, 164, 97, 0.25);
+}
+
+body[data-theme="premium"] .svc-chip.is-selected .svc-chip-meta {
+  color: var(--ink-2);
+}
+
+body[data-theme="premium"] .day-card {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .day-card:hover:not(:disabled) {
+  background-color: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+
+body[data-theme="premium"] .day-card.is-special {
+  border-color: var(--accent-border);
+}
+
+body[data-theme="premium"] .day-card.is-closed {
+  background-color: var(--bg-alt);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+body[data-theme="premium"] .day-card.is-selected {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+body[data-theme="premium"] .day-card.is-selected .day-w,
+body[data-theme="premium"] .day-card.is-selected .day-n,
+body[data-theme="premium"] .day-card.is-selected .day-m,
+body[data-theme="premium"] .day-card.is-selected .day-status {
+  color: var(--accent-ink);
+  opacity: 0.92;
+}
+
+body[data-theme="premium"] .day-card.is-selected .day-load-bar {
+  background-color: rgba(11, 11, 13, 0.22);
+}
+
+body[data-theme="premium"] .day-card.is-selected .day-load-fill {
+  background-color: var(--accent-ink);
+}
+
+body[data-theme="premium"] .slot-toolbar,
+body[data-theme="premium"] .sum-span-box {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+}
+
+/* Booking 30-min Slots: disabled states first so continuation spans always win cleanly */
+body[data-theme="premium"] .slot-btn {
+  background-color: var(--surface-subtle);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .slot-btn.is-busy {
+  background-color: rgba(11, 11, 13, 0.42);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(243, 241, 236, 0.015) 0 6px,
+    rgba(243, 241, 236, 0.055) 6px 7px
+  );
+  border-color: rgba(243, 241, 236, 0.06);
+  color: var(--ink-3);
+}
+
+body[data-theme="premium"] .slot-btn.is-off {
+  background-color: rgba(11, 11, 13, 0.50);
+  border-color: rgba(243, 241, 236, 0.05);
+  color: var(--ink-3);
+}
+
+body[data-theme="premium"] .slot-btn.is-free:hover {
+  background-color: var(--surface-raised);
+  border-color: var(--accent-border);
+}
+
+/* Hover preview range */
+body[data-theme="premium"] .slot-btn.is-preview-start,
+body[data-theme="premium"] .slot-btn.is-preview-mid,
+body[data-theme="premium"] .slot-btn.is-preview-end,
+body[data-theme="premium"] .slot-btn.is-preview-single {
+  background-color: rgba(201, 164, 97, 0.12);
+  border-color: rgba(201, 164, 97, 0.48);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .slot-btn.is-preview-start,
+body[data-theme="premium"] .slot-btn.is-preview-single {
+  border-color: var(--accent);
+}
+
+/* Selected continuous duration range */
+body[data-theme="premium"] .slot-btn.is-span-mid,
+body[data-theme="premium"] .slot-btn.is-span-end {
+  background-color: rgba(201, 164, 97, 0.18);
+  border-color: rgba(201, 164, 97, 0.62);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .slot-btn.is-span-mid .slot-sub,
+body[data-theme="premium"] .slot-btn.is-span-end .slot-sub {
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+body[data-theme="premium"] .slot-btn.is-off.is-span-mid,
+body[data-theme="premium"] .slot-btn.is-off.is-span-end,
+body[data-theme="premium"] .slot-btn.is-off.is-preview-mid,
+body[data-theme="premium"] .slot-btn.is-off.is-preview-end {
+  opacity: 0.94;
+}
+
+body[data-theme="premium"] .slot-btn.is-selected,
+body[data-theme="premium"] .slot-btn.is-span-start,
+body[data-theme="premium"] .slot-btn.is-span-single,
+body[data-theme="premium"] .slot-btn.is-span-start.is-preview-start,
+body[data-theme="premium"] .slot-btn.is-span-single.is-preview-single {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+body[data-theme="premium"] .slot-btn.is-selected .slot-sub,
+body[data-theme="premium"] .slot-btn.is-span-start .slot-sub,
+body[data-theme="premium"] .slot-btn.is-span-single .slot-sub {
+  color: #1A1610;
+  opacity: 1;
+}
+
+/* Confirmation Appointment Pass: brushed obsidian & titanium top rail */
+body[data-theme="premium"] .bk-ticket {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+  border-top: 2px solid var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+body[data-theme="premium"] .ticket-id {
+  background-color: var(--surface-raised);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* Hours table today highlight */
+body[data-theme="premium"] .hrs-table tr.is-today td {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+body[data-theme="premium"] .hrs-table tr.is-today td:last-child {
+  color: var(--accent);
+}
+
+/* Form inputs & accessible focus */
+body[data-theme="premium"] .field input {
+  background-color: var(--surface-subtle);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+body[data-theme="premium"] .field input:hover {
+  border-color: rgba(243, 241, 236, 0.26);
+}
+
+body[data-theme="premium"] .field input:focus {
+  background-color: var(--bg-alt);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent-border);
+}
+
+/* Footer */
+body[data-theme="premium"] .footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-ink);
+  border-top-color: var(--footer-line);
+}
